@@ -1,0 +1,55 @@
+<%= form_with(model: work) do |form| %>
+  <% if work.errors.any? %>
+    <div class="alert alert-danger">
+      <% work.errors.full_messages.each do |msg| %>
+        <p class="mb-0"><%= msg %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :work_type, "種類", class: "form-label fw-bold" %>
+    <%= form.select :work_type,
+        [["🏔 トレイル", "trail"], ["✈️ 旅行", "travel"]],
+        {},
+        class: "form-select",
+        onchange: "toggleFields(this.value)" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :mountain, "場所・山名", class: "form-label fw-bold" %>
+    <%= form.text_field :mountain, class: "form-control", placeholder: "例: 槍ヶ岳" %>
+  </div>
+
+  <div id="trail_fields">
+    <div class="mb-3">
+      <%= form.label :distance, "距離 (km)", class: "form-label fw-bold" %>
+      <%= form.number_field :distance, step: 0.1, class: "form-control", placeholder: "例: 21.0" %>
+    </div>
+
+    <div class="mb-3">
+      <%= form.label :time_min, "タイム (分)", class: "form-label fw-bold" %>
+      <%= form.number_field :time_min, class: "form-control", placeholder: "例: 360" %>
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :date, "日付", class: "form-label fw-bold" %>
+    <%= form.date_field :date, class: "form-control" %>
+  </div>
+
+  <div class="mt-4">
+    <%= form.submit class: "btn btn-success px-4" %>
+  </div>
+<% end %>
+
+<script>
+function toggleFields(type) {
+  const trail = document.getElementById('trail_fields');
+  trail.style.display = type === 'trail' ? 'block' : 'none';
+}
+document.addEventListener('DOMContentLoaded', function() {
+  const sel = document.querySelector('select');
+  if (sel) toggleFields(sel.value);
+});
+</script>

@@ -1,0 +1,13 @@
+<div class="container mt-5">
+  <div class="card shadow-sm mx-auto" style="max-width: 560px;">
+    <div class="card-header bg-success text-white py-3">
+      <h4 class="mb-0">➕ 新規追加</h4>
+    </div>
+    <div class="card-body px-4 py-4">
+      <%= render "form", work: @work %>
+    </div>
+    <div class="card-footer px-4 py-3">
+      <%= link_to "← 一覧に戻る", works_path, class: "btn btn-outline-success btn-sm" %>
+    </div>
+  </div>
+</div>

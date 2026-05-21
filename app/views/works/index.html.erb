@@ -1,0 +1,36 @@
+<div class="container mt-4">
+  <h1 class="mb-4">🏔 トレイル＆旅行ログ</h1>
+
+  <table class="table table-striped table-hover align-middle">
+   <thead class="table-success">
+      <tr>
+        <th>種類</th>
+        <th>場所・山名</th>
+        <th>距離</th>
+        <th>タイム</th>
+        <th>ペース</th>
+        <th>日付</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @works.each do |work| %>
+        <tr>
+          <td><%= work.work_type == "trail" ? "🏔 トレイル" : "✈️ 旅行" %></td>
+          <td><strong><%= work.mountain %></strong></td>
+          <td><%= work.distance ? "#{work.distance}km" : "-" %></td>
+          <td><%= work.time_min ? "#{work.time_min}分" : "-" %></td>
+          <td><%= work.pace ? "#{work.pace}分/km" : "-" %></td>
+          <td><%= work.date %></td>
+          <td>
+            <%= link_to "編集", edit_work_path(work), class: "btn btn-sm btn-secondary me-1" %>
+            <%= link_to "削除", work, class: "btn btn-sm btn-danger",
+                data: { turbo_method: :delete, turbo_confirm: "削除しますか？" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= link_to "＋ 新規追加", new_work_path, class: "btn btn-success text-white" %>
+</div>
